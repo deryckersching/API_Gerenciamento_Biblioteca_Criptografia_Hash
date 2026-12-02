@@ -1,50 +1,88 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-br">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Online Biblioteca - Dublin Trinity</title>
-    <link rel="stylesheet" href="../style/styles.css">
+
+    <link rel="stylesheet" href="../style/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
 </head>
+
 <body>
 
-    <header class="header">
-        <nav class="menu">
-            <a href="#sobre">Sobre Nós</a>
-            <a href="#catalogo">Catálogo</a>
-            <a href="perfil">Perfil</a>
-            <a href="contato">Contato</a>
-        </nav>
-    </header>
+    <main class="pagina-inicial">
 
+        <!-- LADO ESQUERDO -->
 
-    <main class="Container">
-        <section class="lado-esquerdo">
-            <div class="titulo">
+        <section class="apresentacao">
+
+            <div class="conteudo">
+
                 <h1>ONLINE BIBLIOTECA</h1>
-                <p>Dublin trinity</p>
+
+                <h2>Dublin Trinity</h2>
+
+                <div class="ilustracao">
+                    <img
+                        src="https://media.cntraveler.com/photos/5b200aff1307ed203b282b50/16:9/w_2560,c_limit/The-Library-of-Trinity-College-Dublin_GettyImages-187934469.jpg" alt="Ilustração de uma biblioteca com livros">
+                </div>
+
             </div>
 
-            <div class="ilustracao">
-                <img src="https://media.cntraveler.com/photos/5b200aff1307ed203b282b50/16:9/w_2560,c_limit/The-Library-of-Trinity-College-Dublin_GettyImages-187934469.jpg" alt="imagem da landing page">
-            </div>
+            <div class="acesso">
 
-            <div class="login">
-                <button type="button" class="btn-entrar">
+                <a href="login.html" class="botao">
                     Entrar
-                </button>
+                </a>
+
                 <p>
                     Não possui uma conta?
-                    <a href="#cadastro">Criar Conta</a>
+                    <a href="cadastro.html">Criar conta</a>
                 </p>
+
             </div>
+
         </section>
-       
+
+
+        <!-- LADO DIREITO -->
+
+        <section class="imagem-biblioteca">
+
+            <nav class="menu">
+
+                <ul>
+
+                    <li>
+                        <a href="#sobre">Sobre Nós</a>
+                    </li>
+
+                    <li>
+                        <a href="catalogo.html">Catálogo</a>
+                    </li>
+
+                    <li>
+                        <a href="perfil.html">Perfil</a>
+                    </li>
+
+                    <li>
+                        <a href="contato.html">Contato</a>
+                    </li>
+
+                </ul>
+
+            </nav>
+
+        </section>
+
     </main>
 
-    <footer class="footer">
-
-    </footer>
-    
 </body>
+
 </html>

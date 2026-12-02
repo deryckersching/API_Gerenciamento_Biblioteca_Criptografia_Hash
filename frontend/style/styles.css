@@ -1,67 +1,230 @@
-body {
-    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
-    background-color: darkgoldenrod;
-    color:black;
-    line-height: 1.6;
-    box-sizing: border-box;
+/* CONFIGURAÇÕES GERAIS */
+
+* {
     margin: 0;
     padding: 0;
+    box-sizing: border-box;
 }
 
-body.ativo.sobre {
-    background-color: rgb(238, 214, 2);
-    color:black;
+body {
+    font-family: 'Poppins', sans-serif;
 }
 
-body.ativo.catalogo {
-    background-color: rgb(238, 214, 2);
-    color:black;
+
+/* PÁGINA PRINCIPAL */
+
+.pagina-inicial {
+    display: flex;
+    width: 100%;
+    min-height: 100vh;
 }
 
-body.ativo.perfil {
-    background-color: rgb(238, 214, 2);
-    color:black;
+
+/* LADO ESQUERDO */
+
+.apresentacao {
+    width: 45%;
+    min-height: 100vh;
+
+    background-color: #39200f;
+
+    color: white;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+    padding: 100px 40px 30px;
 }
 
-body.ativo.contato {
-    background-color: rgb(238, 214, 2);
-    color:black;
+
+/* TÍTULO */
+
+.conteudo h1 {
+    font-size: 36px;
+    font-weight: 800;
+    line-height: 1.2;
 }
 
-header {
-    background-color:rgb(95, 43, 0);
+.conteudo h2 {
+    font-size: 23px;
+    font-weight: 500;
 }
+
+
+/* IMAGEM DE ILUSTRAÇÃO */
 
 .ilustracao {
-    position: relative;
-    width: 700px;
-    max-width: 100%;
+    width: 100%;
+    margin-top: 30px;
+
+    display: flex;
+    justify-content: center;
 }
 
 .ilustracao img {
     width: 100%;
-    height: 400px;
+    max-width: 420px;
+    height: 280px;
+
     object-fit: cover;
-    border-radius: 10px;
+
+    mix-blend-mode: screen;
+    opacity: 0.85;
 }
 
-/* Texto por cima da imagem */
-.texto-imagem {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
 
-    color: white;
+/* BOTÃO ENTRAR */
+
+.acesso {
     text-align: center;
-    width: 90%;
 }
 
-.texto-imagem h2 {
-    font-size: 35px;
-    margin-bottom: 10px;
+.botao {
+    display: inline-block;
+
+    background-color: #f4c51c;
+    color: #000;
+
+    text-decoration: none;
+
+    padding: 10px 30px;
+
+    border-radius: 25px;
+
+    font-weight: 700;
+
+    transition: 0.3s;
 }
 
-.texto-imagem p {
-    font-size: 18px;
+.botao:hover {
+    background-color: #dba900;
+    transform: scale(1.05);
+}
+
+
+/* TEXTO CRIAR CONTA */
+
+.acesso p {
+    margin-top: 10px;
+    font-size: 13px;
+}
+
+.acesso p a {
+    color: #5798ff;
+    text-decoration: none;
+}
+
+.acesso p a:hover {
+    text-decoration: underline;
+}
+
+
+/* LADO DIREITO - IMAGEM DA BIBLIOTECA */
+
+.imagem-biblioteca {
+    width: 55%;
+    min-height: 100vh;
+
+    background-image: url("https://commons.wikimedia.org/wiki/Special:FilePath/Trinity_College_Library_-_long_room.jpg");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    position: relative;
+}
+
+
+/* MENU DE NAVEGAÇÃO */
+
+.menu {
+    display: flex;
+    justify-content: flex-end;
+
+    padding: 55px 35px;
+}
+
+.menu ul {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+
+    list-style: none;
+}
+
+.menu ul li a {
+    background-color: #f4c51c;
+
+    color: #000;
+
+    text-decoration: none;
+
+    padding: 10px 20px;
+
+    border-radius: 25px;
+
+    font-size: 13px;
+    font-weight: 700;
+
+    transition: 0.3s;
+}
+
+.menu ul li a:hover {
+    background-color: #dba900;
+}
+
+
+/* RESPONSIVIDADE PARA CELULARES E TABLETS */
+
+@media (max-width: 850px) {
+
+    .pagina-inicial {
+        flex-direction: column;
+    }
+
+    .apresentacao {
+        width: 100%;
+        min-height: 600px;
+    }
+
+    .imagem-biblioteca {
+        width: 100%;
+        min-height: 400px;
+    }
+
+    .menu {
+        justify-content: center;
+        padding: 35px 10px;
+    }
+
+    .menu ul {
+        gap: 10px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .conteudo h1 {
+        font-size: 29px;
+    }
+}
+
+
+/* RESPONSIVIDADE PARA CELULARES PEQUENOS */
+
+@media (max-width: 450px) {
+
+    .apresentacao {
+        padding: 60px 20px 30px;
+    }
+
+    .conteudo h1 {
+        font-size: 25px;
+    }
+
+    .menu ul li a {
+        padding: 9px 13px;
+        font-size: 12px;
+    }
+
 }
