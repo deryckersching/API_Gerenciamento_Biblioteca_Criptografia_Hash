@@ -1,89 +1,161 @@
-const bd = require("../config/database/conexao");
+const conexao = require("../config/database/conexao");
 
-async function buscarTodos() {
+
+async function buscarPorEmail(email) {
     const sql = `
-        SELECT id, nome_completo, data_aniversario, email, telefone 
-        FROM usuarios;
+        SELECT id, cpf, cpfIv, cpfTag, nomeCompleto, dataNascimento, email, telefone, senhaSalt, senhaHash, tipo
+        FROM usuarios
+        WHERE email = ?
     `;
-    const [resultado] = await bd.execute(sql);
 
-    return resultado;
+    const [resultado] = await conexao.execute(sql, [email]);
+
+    return resultado[0];
 };
 
 async function buscarPorId(id) {
     const sql = `
-        SELECT * 
-        FROM usuarios 
-        WHERE id = ?;
+        SELECT
+            id,
+            nomeCompleto,
+            dataNascimento,
+            email,
+            telefone,
+            tipo
+        FROM usuarios
+        WHERE id = ?
     `;
-    const [resultado] = await bd.execute(sql, [id]);
+
+    const [resultado] = await conexao.execute(sql, [id]);
+
+    return resultado[0];
+};
+
+async function listarTodos() {
+    const sql = `
+        SELECT
+            id,
+            nomeCompleto,
+            dataNascimento,
+            email,
+            telefone,
+            tipo
+        FROM usuarios
+        ORDER BY nomeCompleto ASC
+    `;
+
+    const [resultado] = await conexao.execute(sql);
 
     return resultado;
 };
 
-async function criar({ cpf, cpfIv, cpfTag, nomeCompleto, dataAniversario, email, telefone, senhaHash, senhaSalt }) {
+async function criar(dadosUsuario) {
+    const {
+        cpf,
+        cpfIv,
+        cpfTag,
+        nomeCompleto,
+        dataNascimento,
+        email,
+        telefone,
+        senhaSalt,
+        senhaHash
+    } = dadosUsuario;
+
     const sql = `
-        INSERT INTO usuarios (cpf, cpf_iv, cpf_tag, nome_completo, data_aniversario, email, telefone, senha_hash, senha_salt)
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?);
+        INSERT INTO usuarios (
+            cpf,
+            cpfIv,
+            cpfTag,
+            nomeCompleto,
+            dataNascimento,
+            email,
+            telefone,
+            senhaSalt,
+            senhaHash
+        )
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
     `;
-    const [resultado] = await bd.execute(sql, [
-        cpf, cpfIv, cpfTag, nomeCompleto, dataAniversario, email, telefone, senhaHash, senhaSalt
+
+    const [resultado] = await conexao.execute(sql, [
+        cpf,
+        cpfIv,
+        cpfTag,
+        nomeCompleto,
+        dataNascimento,
+        email,
+        telefone,
+        senhaSalt,
+        senhaHash
     ]);
 
-    return resultado;
+    return resultado.insertId;
 };
 
-async function editar(id, dados) {
-    const camposPermitidos = [
-         "cpf", 
-         "cpfIv", 
-         "cpfTag", 
-         "nomeCompleto", 
-         "dataAniversario", 
-         "email", 
-         "telefone", 
-         "senhaHash", 
-         "senhaSalt"
-    ];
-    const campos = Object.keys(dados);
+async function editar(id, dadosUsuario) {
+    const {
+        nomeCompleto,
+        dataNascimento,
+        email,
+        telefone
+    } = dadosUsuario;
 
-    // campos.some() --> Verifica se pelo menos UM campo atende x condição
-    // camposPermitidos.includes(campo) --> Verifica se o campo existe na lista
-    // ! --> Valor invertido
-    if(campos.length === 0 || campos.some(campo => !camposPermitidos.includes(campo))) {
-        throw new Error("Campos(Variáveis) de atualizaçãio inválidos");
-    };
-
-    const atribuicoes = campos.map(campo => `\`${campo}\` = ?`).join(", ");
-    const valores = campos.map(campo => dados[campo]);
     const sql = `
         UPDATE usuarios
-        SET ${atribuicoes}
-        WERE id = ?;
+        SET
+            nomeCompleto = ?,
+            dataNascimento = ?,
+            email = ?,
+            telefone = ?
+        WHERE id = ?
     `;
 
-    // spread operator
-    const [resultado] = await bd.execute(sql, [...valores, id]);
+    const [resultado] = await conexao.execute(sql, [
+        nomeCompleto,
+        dataNascimento,
+        email,
+        telefone,
+        id
+    ]);
 
-    return resultado;
+    return resultado.affectedRows > 0;
+};
 
+async function atualizarSenha(id, senhaSalt, senhaHash) {
+    const sql = `
+        UPDATE usuarios
+        SET
+            senhaSalt = ?,
+            senhaHash = ?
+        WHERE id = ?
+    `;
 
+    const [resultado] = await conexao.execute(sql, [
+        senhaSalt,
+        senhaHash,
+        id
+    ]);
+
+    return resultado.affectedRows > 0;
 };
 
 async function excluir(id) {
     const sql = `
-        DELETE FROM usuarios 
-        WHERE id = ?;
+        DELETE FROM usuarios
+        WHERE id = ?
     `;
-    const [resultado] = await bd.execute(sql, [id]);
 
-    return resultado.affectedRows;
+    const [resultado] = await conexao.execute(sql, [id]);
+
+    return resultado.affectedRows > 0;
 };
 
 module.exports = {
-    buscarTodos,
+    buscarPorEmail,
     buscarPorId,
+    listarTodos,
     criar,
     editar,
+    atualizarSenha,
     excluir
 };

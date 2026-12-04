@@ -1,6 +1,6 @@
 const usuariosModel = require("../models/usuariosModel");
-const { gerarHashSenha, verificarHashSenha } = require("../utils/crypto/hash");
-const { criptografar, descriptografar } = require("../utils/crypto/criptografia");
+const { gerarHashSenha, verificarHashSenha } = require("../utils/security/hash");
+const { criptografar, descriptografar } = require("../utils/security/criptografia");
 
 async function buscarTodos(req, res) {
     try {
@@ -95,33 +95,6 @@ async function editar(req, res) {
         return res.status(500).json({
             mensagem: "Erro ao editar usuário"
         });
-    };
-};
-
-async function criar(req, res) {
-    try {
-        const { cpf, nomeCompleto, dataAniversario, email, telefone, senha } = req.body;
-        const { salt, hash } = await gerarHashSenha(senha);
-        const { iv: cpfIv, tag: cpfTag, valorCriptografado: cpfCriptografado } = criptografar(cpf);
-
-        await usuariosModel.criar({
-            cpf: cpfCriptografado, 
-            cpfIv: iv, 
-            cpfTag: tag, 
-            nomeCompleto, 
-            dataAniversario, 
-            email, 
-            telefone, 
-            senhaHash: hash, 
-            senhaSalt: salt
-        });
-
-        return res.status(201).json({
-            mensagem: "Usuário criado com sucesso"
-        });
-    } catch(error) {
-        console.log(error);
-        return res.status(500).json({error: "Erro ao criar usuário"});
     };
 };
 

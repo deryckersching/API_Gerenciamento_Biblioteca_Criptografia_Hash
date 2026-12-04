@@ -1,7 +1,9 @@
 const dotenv = require("dotenv");
 dotenv.config();
 
+const cors = require("cors");
 const express = require("express");
+
 const app = express();
 const PORT = process.env.API_PORT;
 
@@ -11,7 +13,11 @@ const generosRoutes = require("./src/routes/generosRoutes");
 const livrosRoutes = require ("./src/routes/livrosRoutes");
 const usuariosRoutes = require ("./src/routes/usuariosRoutes");
 
+app.use(cors());
 app.use(express.json());
+
+app.use("/auth", authRoutes);
+
 app.use("/autores", autoresRoutes);
 app.use("/emprestimos", emprestimosRoutes);
 app.use("/generos", generosRoutes);
